@@ -12,15 +12,15 @@ lang: en-GB                             # used for hyphenation and dates
 author:
   name: "Filippo Nava"
   role: "PhD student in mathematical physics"
-  affiliation: "Department of Mathematics, Your University"
+  affiliation: "Department of Mathematics, University of York"
   affiliation_url: ""                   # optional link for the affiliation
-  location: "City, Country"
+  location: "York, UK"
   photo: ""                             # optional portrait, e.g. /assets/images/portrait.jpg
-  email: "you@university.ac.uk"
-  office: "Room 0.00, Department of Mathematics, Your University, Street, City, Postcode"
+  email: "filippo.nava@york.ac.uk"
+  office: "Paul Busch room, Ian Wand Building, University of York, Deramore Ln, York, YO10 5GH"
   # How your name appears in author lists; it is set in bold on the
   # Research page so readers can spot you among co-authors.
-  citation_name: "Y. Name"
+  citation_name: "FN"
   cv_pdf: "/assets/cv.pdf"              # replace this file with your own CV
 
 # Profiles shown under "Contact". Delete a line, or leave its url empty,
@@ -31,7 +31,7 @@ profiles:
   - name: INSPIRE-HEP
     url: ""
   - name: ORCID
-    url: ""                             # e.g. https://orcid.org/0000-0000-0000-0000
+    url: "https://orcid.org/0009-0002-1774-5116"                             # e.g. https://orcid.org/0000-0000-0000-0000
   - name: Google Scholar
     url: ""
   - name: zbMATH
