@@ -1,0 +1,11 @@
+{%- comment -%}
+  A numbered figure with a caption. Usage in a post:
+    {% include figure.html src="/assets/images/posts/plot.svg" alt="What the image shows" caption="Caption text, *Markdown* and $$math$$ allowed." %}
+  Optional: width="70%" to make it narrower; number=false to skip the "Figure n." label.
+{%- endcomment -%}
+<figure class="figure{% if include.number == false %} unnumbered{% endif %}"{% if include.width %} style="--figure-width: {{ include.width }}"{% endif %}>
+  <img src="{{ include.src | relative_url }}" alt="{{ include.alt | default: '' | escape }}" loading="lazy">
+  {%- if include.caption %}
+  <figcaption>{{ include.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>
+  {%- endif %}
+</figure>

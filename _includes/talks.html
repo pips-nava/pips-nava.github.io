@@ -1,0 +1,15 @@
+{%- assign talks = site.data.talks -%}
+{%- if talks and talks.size > 0 -%}
+<dl class="cv-list talks">
+  {%- for talk in talks %}
+  <dt><time datetime="{{ talk.date | date: '%Y-%m' }}">{{ talk.date | date: '%B %Y' }}</time></dt>
+  <dd>
+    {% if talk.kind %}{{ talk.kind }}: {% endif %}<cite>{{ talk.title }}</cite>.
+    {{ talk.event }}{% if talk.place and talk.place != "" %}, {{ talk.place }}{% endif %}.
+    {%- if talk.slides and talk.slides != "" %} <a href="{{ talk.slides | relative_url }}">Slides</a>{% endif %}
+  </dd>
+  {%- endfor %}
+</dl>
+{%- else -%}
+<p class="empty">No talks yet. Add them to <code>_data/talks.yml</code>.</p>
+{%- endif -%}

@@ -1,0 +1,31 @@
+---
+title: Posts
+permalink: /posts/
+lede: Notes, preprint announcements and pictures from conferences.
+layout: default
+---
+{% include page-head.html title=page.title lede=page.lede %}
+
+{%- if site.posts.size > 0 %}
+<ol class="post-index">
+  {%- for post in site.posts %}
+  <li class="post-row">
+    <p class="post-row-date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: site.date_format }}</time></p>
+    <div class="post-row-main">
+      <p class="post-row-label">{{ post.label | default: 'Post' }}</p>
+      <h2 class="post-row-title"><a class="post-row-link" href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      {%- if post.description %}
+      <p class="post-row-text">{{ post.description }}</p>
+      {%- endif %}
+    </div>
+    {%- if post.image %}
+    <img class="post-row-thumb" src="{{ post.image | relative_url }}" alt="" loading="lazy">
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ol>
+{%- else %}
+<p class="empty">No posts yet. Add a file to the <code>_posts</code> folder to publish one.</p>
+{%- endif %}
+
+<p class="feed-note">Follow new posts with the <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>.</p>

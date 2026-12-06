@@ -1,0 +1,36 @@
+{%- comment -%}
+  Renders _data/publications.yml as a numbered reference list,
+  newest first, with the numbering counting down like a publication record.
+{%- endcomment -%}
+{%- assign pubs = site.data.publications -%}
+{%- if pubs and pubs.size > 0 -%}
+{%- capture me %}<strong>{{ site.author.citation_name }}</strong>{% endcapture -%}
+<ol class="references">
+  {%- for pub in pubs %}
+  {%- assign n = pubs.size | minus: forloop.index0 %}
+  {%- assign authors = pub.authors %}
+  {%- if site.author.citation_name and site.author.citation_name != "" %}
+    {%- assign authors = authors | replace: site.author.citation_name, me %}
+  {%- endif %}
+  {%- assign title = pub.title | markdownify | remove: '<p>' | remove: '</p>' | strip %}
+  <li>
+    <span class="ref-number">[{{ n }}]</span>
+    <span class="ref-body">
+      {{ authors }},
+      <cite>{% if pub.arxiv %}<a href="https://arxiv.org/abs/{{ pub.arxiv }}">{{ title }}</a>{% else %}{{ title }}{% endif %}</cite>,
+      {% if pub.journal -%}
+        {%- if pub.doi %}<a href="https://doi.org/{{ pub.doi }}">{% endif -%}
+        {{ pub.journal }}{% if pub.volume %} <b>{{ pub.volume }}</b>{% endif %}{% if pub.pages %}, {{ pub.pages }}{% endif %}
+        {%- if pub.doi %}</a>{% endif %} ({{ pub.year }})
+      {%- else -%}
+        {{ pub.status | default: 'preprint' }} ({{ pub.year }})
+      {%- endif -%}
+      {%- if pub.arxiv %}, <a href="https://arxiv.org/abs/{{ pub.arxiv }}">arXiv:{{ pub.arxiv }}</a>{% if pub.arxiv_class %} [{{ pub.arxiv_class }}]{% endif %}{% endif -%}
+      {%- if pub.note %}. {{ pub.note }}{% endif %}.
+    </span>
+  </li>
+  {%- endfor %}
+</ol>
+{%- else -%}
+<p class="empty">No papers yet. Add them to <code>_data/publications.yml</code>.</p>
+{%- endif -%}

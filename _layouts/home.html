@@ -1,0 +1,91 @@
+---
+layout: default
+---
+{%- comment -%}
+  Home page: the dotted picture with your name set large across its lower
+  edge, then one section per topic with its label in the left margin.
+  Edit the words in index.md and _config.yml, not here.
+{%- endcomment -%}
+<section class="opening">
+  {%- if site.hero_image and site.hero_image != "" %}
+  <img class="hero" src="{{ site.hero_image | relative_url }}" alt="{{ site.hero_alt | default: '' | escape }}">
+  {%- endif %}
+  <div class="masthead">
+    <h1 class="masthead-name">{{ site.author.name }}</h1>
+    <p class="masthead-role">
+      {{ site.author.role }}<br>
+      {%- if site.author.affiliation_url and site.author.affiliation_url != "" -%}
+        <a href="{{ site.author.affiliation_url }}">{{ site.author.affiliation }}</a>
+      {%- else -%}
+        {{ site.author.affiliation }}
+      {%- endif -%}
+      {%- if site.author.location and site.author.location != "" %}, {{ site.author.location }}{% endif -%}
+    </p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="about">
+  <h2 class="section-label" id="about">About</h2>
+  <div class="section-body about">
+    <div class="about-text">
+      {{ content }}
+    </div>
+    {%- assign portrait = site.author.photo %}
+    {%- if portrait == nil or portrait == "" %}{% assign portrait = site.intro_image %}{% endif %}
+    {%- if portrait and portrait != "" %}
+    <img class="about-portrait" src="{{ portrait | relative_url }}" alt="{% if site.author.photo and site.author.photo != '' %}Portrait of {{ site.author.name }}{% endif %}">
+    {%- endif %}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="research">
+  <h2 class="section-label" id="research">Research</h2>
+  <div class="section-body">
+    <div class="block block--oxblood">
+      {%- if page.keywords and page.keywords.size > 0 %}
+      <ul class="interest-list">
+        {%- for k in page.keywords %}
+        <li>{{ k }}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      <a class="button button--light" href="{{ '/research/' | relative_url }}">Publications and talks</a>
+    </div>
+  </div>
+</section>
+
+{%- if site.posts.size > 0 %}
+<section class="section" aria-labelledby="latest">
+  <h2 class="section-label" id="latest">Latest posts</h2>
+  <div class="section-body">
+    <ul class="tiles">
+      {%- assign colours = "rust,ochre,oxblood" | split: "," %}
+      {%- for post in site.posts limit: 3 %}
+        {%- assign c = colours[forloop.index0] %}
+        {% include post-tile.html post=post color=c %}
+      {%- endfor %}
+    </ul>
+    <p class="section-more"><a href="{{ '/posts/' | relative_url }}">All posts</a></p>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section" aria-labelledby="cv">
+  <h2 class="section-label" id="cv">CV</h2>
+  <div class="section-body">
+    <div class="block block--ochre cv-block">
+      <p class="cv-block-text">{{ site.author.role }}, {{ site.author.affiliation }}.</p>
+      <p class="cv-block-actions">
+        <a class="button" href="{{ '/cv/' | relative_url }}">Read online</a>
+        <a class="button button--solid" href="{{ site.author.cv_pdf | relative_url }}">Download PDF</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="contact">
+  <h2 class="section-label" id="contact">Contact</h2>
+  <div class="section-body">
+    {% include contact.html %}
+  </div>
+</section>

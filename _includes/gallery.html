@@ -1,0 +1,29 @@
+{%- comment -%}
+  A grid of pictures (photos from a conference, a summer school, ...).
+  1. Put the images in a folder, e.g. assets/images/posts/2026-summer-school/
+  2. List them in the post's front matter:
+       gallery:
+         - src: /assets/images/posts/2026-summer-school/lecture-hall.jpg
+           alt: The lecture hall on the first morning
+           caption: Opening lecture           (optional)
+  3. Where the pictures should appear, write:
+       {% include gallery.html %}
+  Clicking a picture opens it full size. To use a list with another name,
+  write {% include gallery.html images=page.other_list caption="..." %}.
+{%- endcomment -%}
+{%- assign images = include.images | default: page.gallery -%}
+<figure class="gallery">
+  <ul>
+    {%- for img in images %}
+    <li>
+      <a href="{{ img.src | relative_url }}">
+        <img src="{{ img.src | relative_url }}" alt="{{ img.alt | default: '' | escape }}" loading="lazy">
+      </a>
+      {%- if img.caption %}<span class="gallery-caption">{{ img.caption }}</span>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- if include.caption %}
+  <figcaption>{{ include.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>
+  {%- endif %}
+</figure>

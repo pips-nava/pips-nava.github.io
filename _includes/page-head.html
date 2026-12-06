@@ -1,0 +1,16 @@
+{%- comment -%}
+  Top of every inner page: a thin strip cut from the home-page picture,
+  then the title in large type and an optional one-line lede.
+{%- endcomment -%}
+{%- if site.hero_image and site.hero_image != "" %}
+<img class="strip" src="{{ site.hero_image | relative_url }}" alt="">
+{%- endif %}
+<header class="page-head">
+  {%- if include.meta %}
+  <p class="page-meta">{{ include.meta }}</p>
+  {%- endif %}
+  <h1 class="page-title{% if include.small %} page-title--small{% endif %}">{{ include.title }}</h1>
+  {%- if include.lede %}
+  <p class="page-lede">{{ include.lede }}</p>
+  {%- endif %}
+</header>

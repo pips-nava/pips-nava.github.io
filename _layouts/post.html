@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{%- comment -%}
+  A post. Optional front matter: image, image_alt, description,
+  label (instead of "Post"), color (tile colour on the home page).
+{%- endcomment -%}
+{%- capture meta -%}
+{{ page.label | default: 'Post' }}<br><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: site.date_format }}</time>
+{%- endcapture -%}
+<article>
+  {% include page-head.html title=page.title lede=page.description meta=meta small=true %}
+
+  {%- if page.image %}
+  <img class="post-cover" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' | escape }}">
+  {%- endif %}
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  {%- if page.previous or page.next %}
+  <nav class="post-pager" aria-label="More posts">
+    {%- if page.previous %}
+    <a class="pager-link block block--ochre" href="{{ page.previous.url | relative_url }}"><span>Previous post</span>{{ page.previous.title }}</a>
+    {%- endif %}
+    {%- if page.next %}
+    <a class="pager-link pager-link--next block block--rust" href="{{ page.next.url | relative_url }}"><span>Next post</span>{{ page.next.title }}</a>
+    {%- endif %}
+  </nav>
+  {%- endif %}
+</article>

@@ -1,0 +1,16 @@
+{%- comment -%}
+  A post as a coloured tile (home page). Parameters: post, color.
+  A post can choose its own colour with `color: rust | ochre | oxblood | umber`.
+{%- endcomment -%}
+{%- assign p = include.post -%}
+{%- assign colour = p.color | default: include.color | default: 'rust' -%}
+<li class="tile tile--{{ colour }}">
+  {%- if p.image %}
+  <img class="tile-image" src="{{ p.image | relative_url }}" alt="{{ p.image_alt | default: '' | escape }}" loading="lazy">
+  {%- endif %}
+  <p class="tile-meta">{{ p.label | default: 'Post' }}, <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: site.date_format }}</time></p>
+  <h3 class="tile-title"><a class="tile-link" href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+  {%- unless p.image %}{% if p.description %}
+  <p class="tile-text">{{ p.description }}</p>
+  {%- endif %}{% endunless %}
+</li>

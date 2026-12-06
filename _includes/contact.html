@@ -1,0 +1,16 @@
+{%- if site.author.email and site.author.email != "" %}
+<p class="contact-email"><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
+{%- endif %}
+<div class="contact-details">
+  {%- if site.author.office and site.author.office != "" %}
+  <p class="contact-office">{{ site.author.office }}</p>
+  {%- endif %}
+  {%- assign live_profiles = site.profiles | where_exp: "p", "p.url != ''" | where_exp: "p", "p.url" %}
+  {%- if live_profiles.size > 0 %}
+  <ul class="profile-list">
+    {%- for p in live_profiles %}
+    <li><a href="{{ p.url }}">{{ p.name }}</a></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</div>

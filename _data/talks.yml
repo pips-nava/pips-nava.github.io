@@ -1,0 +1,17 @@
+# Talks and posters, newest first. Shown on the Research page.
+# `date` is year-month-day (only month and year are shown).
+# `slides` can be a link or a file in assets/ (e.g. /assets/slides/2026-oxford.pdf).
+#
+# The entries below are placeholders: replace or delete them.
+
+- date: 2026-09-14
+  title: "Title of your talk"
+  event: "Name of the conference or seminar"
+  place: "City"
+  slides: ""
+
+- date: 2026-04-20
+  title: "Title of a poster"
+  event: "Spring School on Something"
+  place: "City"
+  kind: Poster

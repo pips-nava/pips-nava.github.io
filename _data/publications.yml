@@ -1,0 +1,22 @@
+# Your papers, newest first. They are listed on the Research page.
+# Only `title`, `authors` and `year` are required; leave out what you don't have.
+# A paper with no `journal` is shown as a preprint.
+# Your name (author.citation_name in _config.yml) is set in bold automatically.
+#
+# The two entries below are placeholders: replace or delete them.
+
+- title: "Title of your second paper"
+  authors: "Y. Name"
+  year: 2026
+  arxiv: "2609.00000"
+  arxiv_class: "math-ph"
+
+- title: "Title of your first paper, possibly with $$\\mathfrak{sl}_2$$ in it"
+  authors: "A. Collaborator, Y. Name, B. Supervisor"
+  journal: "Lett. Math. Phys."
+  volume: "115"
+  pages: "42"
+  year: 2025
+  arxiv: "2501.00000"
+  arxiv_class: "math-ph"
+  doi: "10.0000/placeholder"

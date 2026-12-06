@@ -1,0 +1,16 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-name">{{ site.author.name }}</p>
+    <ul class="footer-links">
+      {%- if site.author.email and site.author.email != "" %}
+      <li><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
+      {%- endif %}
+      {%- assign live_profiles = site.profiles | where_exp: "p", "p.url != ''" | where_exp: "p", "p.url" %}
+      {%- for p in live_profiles %}
+      <li><a href="{{ p.url }}">{{ p.name }}</a></li>
+      {%- endfor %}
+      <li><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></li>
+    </ul>
+    <p class="footer-small">&copy; {{ site.time | date: '%Y' }} {{ site.author.name }}. Last updated {{ site.time | date: site.date_format }}.</p>
+  </div>
+</footer>
