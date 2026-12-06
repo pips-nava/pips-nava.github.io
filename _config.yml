@@ -5,12 +5,12 @@
 # =====================================================================
 
 # --- About you --------------------------------------------------------
-title: "Your Name"                      # browser tab + search results
-description: "PhD student in mathematical physics at Your University."
+title: "Filippo Nava"                      # browser tab + search results
+description: "PhD student in mathematical physics at the University of York."
 lang: en-GB                             # used for hyphenation and dates
 
 author:
-  name: "Your Name"
+  name: "Filippo Nava"
   role: "PhD student in mathematical physics"
   affiliation: "Department of Mathematics, Your University"
   affiliation_url: ""                   # optional link for the affiliation
